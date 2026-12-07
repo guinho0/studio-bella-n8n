@@ -3,6 +3,23 @@
 > Documento de continuidade escrito em 24/11/2026 a partir do código, do `git log` e do histórico
 > de conversas com o Claude (11/11 a 16/11/2026). Leitor principal: o Claude numa sessão nova, sem contexto.
 
+> ## ⚠️ PRIMEIRO PASSO NA MÁQUINA NOVA (avise o Thiago logo no início da conversa)
+> O PC antigo foi desligado em 2026-12-10. O código e os workflows do n8n (`n8n/workflows/*.json`, exportados e
+> conferidos) estão no GitHub, mas **estes itens não estão em lugar nenhum e precisam ser refeitos**:
+> 1. **`.env`:** `copy .env.example .env` e preencher. Chave do Gemini (vai em `OPENAI_API_KEY`, com o provedor
+>    `openai` + `OPENAI_BASE_URL` do Gemini, ver comentários do `.env.example`) em https://aistudio.google.com/apikey;
+>    `TELEGRAM_BOT_TOKEN` pelo **@BotFather** no Telegram (`/mybots` → API Token, ou `/revoke` para gerar um novo);
+>    `DONO_TELEGRAM_CHAT_ID` = o chat id do Thiago (mandar mensagem ao bot e ver em `getUpdates`);
+>    `GOOGLE_CALENDAR_ID` e `GOOGLE_SHEET_ID` estão nas configurações da agenda e na URL da planilha
+>    "Studio Bella - Agendamentos" (pasta "05 Projetos" do Drive). `N8N_API_KEY` (opcional, para depurar) é criada
+>    no próprio n8n depois (Settings → n8n API).
+> 2. **n8n:** subir o Docker (`docker compose up -d`), criar a conta de dono no n8n, recriar as credenciais Google
+>    (OAuth Client ID/Secret no Google Cloud, projeto `studio-bella-n8n` → Clientes; adicionar a URL de callback nova)
+>    e Telegram/Gemini **com os mesmos nomes** usados nos workflows, depois rodar `.\scripts\importar_n8n.ps1`.
+> 3. Rodar `.\scripts\tunel.ps1` para publicar o webhook do Telegram.
+> 4. Os prints `docs/img/telegram.png` e `planilha.png` (dados reais) ficaram só no PC antigo; refazer com dados fictícios (já era um próximo passo).
+> Detalhes em "Armadilhas". Quando terminar, apague este bloco.
+
 ## Resumo
 
 - **O que é:** atendente virtual com IA para pequenos negócios; o exemplo é o **Studio Bella** (salão de beleza).
@@ -151,7 +168,7 @@ Decisões (com o porquê):
 
 ## Próximos passos
 
-1. **Antes de perder a máquina:** backup do `.env` (gerenciador de senhas) — ver Armadilhas. Opcional: exportar backup do volume `n8n_data`.
+1. **Na máquina nova:** refazer `.env` e as credenciais do n8n (ver o bloco "PRIMEIRO PASSO" no topo). Não houve backup do `.env` nem do volume `n8n_data`.
 2. Refazer `telegram.png` e `planilha.png` com dados fictícios, tirar do `.git/info/exclude`, recolocar no README, commit + push.
 3. Gravar o vídeo demo de 1–2 min e linkar no README/LinkedIn.
 4. Testar o ramo de sticker/foto no fluxo de atendimento.
